@@ -1,0 +1,76 @@
+{
+  "USERS": [
+    {
+      "user_id": "1",
+      "nama": "Nadia",
+      "email": "nadia@ticketyn.id",
+      "password_hash": "password123",
+      "role": "buyer"
+    },
+    {
+      "user_id": "2",
+      "nama": "Raka Admin",
+      "email": "raka.admin@ticketyn.id",
+      "password_hash": "admin123",
+      "role": "admin"
+    }
+  ],
+  "CONCERTS": [
+    {
+      "concert_id": "c1",
+      "nama_konser": "Tulus: Tur Manusia 2024",
+      "deskripsi": "Tur album terbaru Tulus \"Manusia\" menyapa penggemar di Jakarta.",
+      "tanggal": "2024-05-15",
+      "lokasi": "Istora Senayan, Jakarta",
+      "status": "active",
+      "image_url": "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      "concert_id": "c2",
+      "nama_konser": "Sheila on 7: Tunggu Aku di Bandung",
+      "deskripsi": "Konser tunggal Sheila on 7 yang paling dinantikan di Kota Kembang.",
+      "tanggal": "2024-06-20",
+      "lokasi": "Eldorado Dome, Bandung",
+      "status": "active",
+      "image_url": "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&q=80&w=800"
+    }
+  ],
+  "TICKET_CATEGORIES": [
+    {
+      "category_id": "cat1",
+      "concert_id": "c1",
+      "nama_kategori": "Festival",
+      "harga": 550000,
+      "kuota": 100,
+      "status": "available"
+    },
+    {
+      "category_id": "cat2",
+      "concert_id": "c1",
+      "nama_kategori": "VIP",
+      "harga": 1250000,
+      "kuota": 20,
+      "status": "available"
+    },
+    {
+      "category_id": "cat3",
+      "concert_id": "c2",
+      "nama_kategori": "Festival",
+      "harga": 450000,
+      "kuota": 150,
+      "status": "available"
+    },
+    {
+      "category_id": "cat4",
+      "concert_id": "c2",
+      "nama_kategori": "VIP",
+      "harga": 950000,
+      "kuota": 30,
+      "status": "available"
+    }
+  ],
+  "ORDERS": [],
+  "ORDER_DETAILS": [],
+  "PAYMENTS": [],
+  "E_TICKETS": []
+}

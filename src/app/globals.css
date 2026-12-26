@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #FAF9F6;
+  --color-foreground: #111111;
+  --color-border: #E5E5E0;
+  
+  --color-accent: #D9381E;
+  --color-accent-foreground: #FFFFFF;
+  
+  --color-muted: #F1F1EF;
+  --color-muted-foreground: #6B6B66;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Grotesk", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --radius-default: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+:root {
+  --background: var(--color-background);
+  --foreground: var(--color-foreground);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" on, "lnum" on;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black disabled:pointer-events-none disabled:opacity-50 border border-[var(--color-border)];
+  }
+  .btn-primary {
+    @apply bg-[var(--color-accent)] text-[var(--color-accent-foreground)] border-[var(--color-accent)] hover:bg-[var(--color-accent)]/90;
+  }
+  .btn-outline {
+    @apply hover:bg-[var(--color-muted)] bg-transparent;
+  }
+  .card {
+    @apply border border-[var(--color-border)] bg-white overflow-hidden;
+  }
+}
