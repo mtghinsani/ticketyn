@@ -1,27 +1,32 @@
 import { cookies } from 'next/headers';
-import { getDb, User } from './db';
+import { prisma } from './db';
 
-export async function getSessionUser(): Promise<User | null> {
-  const cookieStore = await cookies();
-  const userId = cookieStore.get('user_id')?.value;
-  if (!userId) return null;
-  
-  const db = getDb();
-  return db.USERS.find(u => u.user_id === userId) || null;
-}
-
-export async function login(email: string) {
-  const db = getDb();
-  const user = db.USERS.find(u => u.email === email);
-  if (user) {
+export async function getSessionUser() {
+  try {
     const cookieStore = await cookies();
-    cookieStore.set('user_id', user.user_id, { path: '/' });
+    const userId = cookieStore.get('user_id')?.value;
+    if (!userId) return null;
+
+    const user = await prisma.user.findUnique({
+      where: { user_id: userId }
+    });
     return user;
+  } catch (error) {
+    return null;
   }
-  return null;
 }
 
-export async function logout() {
+export async function setSession(userId: string) {
+  const cookieStore = await cookies();
+  cookieStore.set('user_id', userId, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+    maxAge: 60 * 60 * 24 * 7 // 1 week
+  });
+}
+
+export async function clearSession() {
   const cookieStore = await cookies();
   cookieStore.delete('user_id');
 }

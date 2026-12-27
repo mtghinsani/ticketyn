@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  user_id       String  @id @default(uuid())
+  nama          String
+  email         String  @unique
+  password_hash String
+  role          String
+  orders        Order[]
+
+  @@map("USERS")
+}
+
+model Concert {
+  concert_id      String           @id @default(uuid())
+  nama_konser     String
+  deskripsi       String
+  tanggal         DateTime
+  lokasi          String
+  poster_url      String?
+  status          String
+  ticketCategories TicketCategory[]
+
+  @@map("CONCERTS")
+}
+
+model TicketCategory {
+  category_id String        @id @default(uuid())
+  concert_id  String
+  nama_kategori String
+  harga       Int
+  kuota       Int
+  status      String
+  concert     Concert       @relation(fields: [concert_id], references: [concert_id])
+  orderDetails OrderDetail[]
+
+  @@map("TICKET_CATEGORIES")
+}
+
+model Order {
+  order_id      String        @id @default(uuid())
+  user_id       String
+  kode_pesanan  String        @unique
+  tanggal_pesan DateTime      @default(now())
+  total_harga   Int
+  status_pesanan String
+  user          User          @relation(fields: [user_id], references: [user_id])
+  orderDetails  OrderDetail[]
+  payment       Payment?
+
+  @@map("ORDERS")
+}
+
+model OrderDetail {
+  detail_id   String         @id @default(uuid())
+  order_id    String
+  category_id String
+  jumlah      Int
+  harga_tiket Int
+  subtotal    Int
+  order       Order          @relation(fields: [order_id], references: [order_id])
+  category    TicketCategory @relation(fields: [category_id], references: [category_id])
+  eTickets    ETicket[]
+
+  @@map("ORDER_DETAILS")
+}
+
+model Payment {
+  payment_id        String    @id @default(uuid())
+  order_id          String    @unique
+  metode            String
+  bukti_pembayaran  String?
+  status_pembayaran String
+  catatan_penolakan String?
+  waktu_verifikasi  DateTime?
+  order             Order     @relation(fields: [order_id], references: [order_id])
+
+  @@map("PAYMENTS")
+}
+
+model ETicket {
+  ticket_id     String      @id @default(uuid())
+  detail_id     String
+  ticket_code   String      @unique
+  qr_code       String
+  ticket_status String
+  issued_at     DateTime    @default(now())
+  orderDetail   OrderDetail @relation(fields: [detail_id], references: [detail_id])
+
+  @@map("E_TICKETS")
+}
