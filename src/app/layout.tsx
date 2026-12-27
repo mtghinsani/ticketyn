@@ -38,9 +38,16 @@ export default async function RootLayout({
             </Link>
             
             <nav className="hidden md:flex items-center space-x-8 text-sm font-medium">
-              <Link href="/" className="hover:text-accent">Jelajah</Link>
-              {user?.role === 'admin' && (
-                <Link href="/admin" className="hover:text-accent text-accent font-semibold">Admin Panel</Link>
+              {user?.role === 'admin' ? (
+                <>
+                  <Link href="/admin" className="hover:text-accent text-accent font-semibold">Dashboard</Link>
+                  <Link href="/admin/concerts" className="hover:text-accent">Konser</Link>
+                  <Link href="/admin/payments" className="hover:text-accent">Pembayaran</Link>
+                  <Link href="/admin/orders" className="hover:text-accent">Pesanan</Link>
+                  <Link href="/admin/tickets" className="hover:text-accent">Tiket</Link>
+                </>
+              ) : (
+                <Link href="/" className="hover:text-accent">Jelajah</Link>
               )}
               {user?.role === 'buyer' && (
                 <Link href="/orders" className="hover:text-accent">Pesanan Saya</Link>

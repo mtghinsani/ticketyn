@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 
 export default async function AdminPaymentsPage() {
   const user = await getSessionUser();
@@ -22,12 +23,7 @@ export default async function AdminPaymentsPage() {
               <p className="text-xs text-muted-foreground uppercase">{pay.order.user.nama} - {pay.metode}</p>
             </div>
             <div className="flex gap-2">
-              <form action={`/api/admin/payments/${pay.payment_id}/approve`} method="POST">
-                <button className="btn btn-primary text-xs uppercase px-4 py-2">Setujui</button>
-              </form>
-              <form action={`/api/admin/payments/${pay.payment_id}/reject`} method="POST">
-                <button className="bg-red-600 text-white text-xs uppercase px-4 py-2">Tolak</button>
-              </form>
+              <Link href={`/admin/payments/${pay.payment_id}`} className="text-xs uppercase font-bold border-b border-black">Detail</Link>
             </div>
           </div>
         ))}

@@ -1,4 +1,6 @@
 import { prisma } from "@/lib/db";
+import { getSessionUser } from "@/lib/auth";
+import { redirect } from "next/navigation";
 import { Search } from "lucide-react";
 import Link from "next/link";
 
@@ -7,6 +9,9 @@ export default async function Home({
 }: {
   searchParams: Promise<{ q?: string; city?: string }>;
 }) {
+  const user = await getSessionUser();
+  if (user?.role === 'admin') redirect('/admin');
+
   const { q, city } = await searchParams;
 
   let concerts = await prisma.concert.findMany({

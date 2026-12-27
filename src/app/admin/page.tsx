@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 
 export default async function AdminDashboard() {
   const user = await getSessionUser();
@@ -23,7 +24,10 @@ export default async function AdminDashboard() {
 
   return (
     <div className="container mx-auto px-4 py-16">
-      <h1 className="text-2xl font-bold mb-8 uppercase tracking-tighter">Dashboard Admin</h1>
+      <div className="flex justify-between items-center mb-8">
+        <h1 className="text-2xl font-bold uppercase tracking-tighter">Dashboard Admin</h1>
+        <Link href="/admin/concerts/new" className="btn btn-primary text-xs uppercase px-4 py-2">Tambah Konser</Link>
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <div className="p-6 border border-border bg-white">
           <p className="text-xs uppercase text-muted-foreground">Pendapatan Terverifikasi</p>

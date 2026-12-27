@@ -25,7 +25,7 @@ export default async function AdminConcertsPage() {
               <p className="text-xs text-muted-foreground uppercase">{c.lokasi} | {new Date(c.tanggal).toLocaleDateString()}</p>
             </div>
             <div className="flex gap-2">
-              <Link href={`/admin/concerts/${c.concert_id}/edit`} className="text-xs uppercase font-bold border-b border-black">Edit</Link>
+              <Link href={`/admin/concerts/${c.concert_id}`} className="text-xs uppercase font-bold border-b border-black">Detail</Link>
             </div>
           </div>
         ))}
