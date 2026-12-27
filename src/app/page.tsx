@@ -93,7 +93,7 @@ export default async function Home({
                 className="group"
               >
                 <div className="card h-full border-none bg-transparent">
-                  <div className="relative aspect-[3/4] mb-4 bg-muted overflow-hidden">
+                  <div className="relative aspect-video mb-4 bg-muted overflow-hidden border border-border">
                     <img
                       src={concert.poster_url ?? ""}
                       alt={concert.nama_konser}

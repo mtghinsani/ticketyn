@@ -22,10 +22,16 @@ export default async function AdminConcertsPage() {
           <div key={c.concert_id} className="p-6 border border-border bg-white flex justify-between items-center">
             <div>
               <p className="font-bold">{c.nama_konser}</p>
-              <p className="text-xs text-muted-foreground uppercase">{c.lokasi} | {new Date(c.tanggal).toLocaleDateString()}</p>
+              <p className="text-xs text-muted-foreground uppercase">{c.lokasi} | {c.status} | {new Date(c.tanggal).toLocaleDateString()}</p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex gap-4 items-center">
               <Link href={`/admin/concerts/${c.concert_id}`} className="text-xs uppercase font-bold border-b border-black">Detail</Link>
+              <Link href={`/admin/concerts/${c.concert_id}/edit`} className="text-xs uppercase font-bold border-b border-black">Edit</Link>
+              <form action={`/api/admin/concerts/${c.concert_id}/toggle`} method="POST">
+                <button className={`text-xs uppercase font-bold px-2 py-1 border ${c.status === 'aktif' ? 'border-red-600 text-red-600' : 'border-green-600 text-green-600'}`}>
+                  {c.status === 'aktif' ? 'Nonaktifkan' : 'Aktifkan'}
+                </button>
+              </form>
             </div>
           </div>
         ))}

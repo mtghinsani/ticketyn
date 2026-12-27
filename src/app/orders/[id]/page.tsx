@@ -22,6 +22,11 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
         <div>
           <h1 className="text-2xl font-bold uppercase tracking-tighter">Pesanan {order.kode_pesanan}</h1>
           <p className="text-xs text-muted-foreground uppercase">Status: {order.status_pesanan}</p>
+          {order.payment?.catatan_penolakan && (
+            <div className="mt-2 p-3 bg-red-50 border border-red-200 text-red-700 text-xs">
+              <strong>Catatan Penolakan:</strong> {order.payment.catatan_penolakan}
+            </div>
+          )}
         </div>
 
         <div className="border-t border-border pt-4">

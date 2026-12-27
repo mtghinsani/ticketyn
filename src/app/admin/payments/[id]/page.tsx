@@ -35,9 +35,12 @@ export default async function PaymentDetailPage({ params }: { params: Promise<{ 
           <form action={`/api/admin/payments/${payment.payment_id}/approve`} method="POST">
             <button className="btn btn-primary text-xs uppercase px-4 py-2">Setujui</button>
           </form>
-          <form action={`/api/admin/payments/${payment.payment_id}/reject`} method="POST">
-             <button className="bg-red-600 text-white text-xs uppercase px-4 py-2">Tolak</button>
-          </form>
+          <div className="flex-1">
+            <form action={`/api/admin/payments/${payment.payment_id}/reject`} method="POST" className="flex flex-col gap-2">
+              <textarea name="catatan" placeholder="Alasan penolakan..." className="w-full p-2 border border-border text-xs" required />
+              <button type="submit" className="bg-red-600 text-white text-xs uppercase px-4 py-2">Tolak</button>
+            </form>
+          </div>
         </div>
       </div>
     </div>

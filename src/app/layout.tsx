@@ -50,7 +50,10 @@ export default async function RootLayout({
                 <Link href="/" className="hover:text-accent">Jelajah</Link>
               )}
               {user?.role === 'buyer' && (
-                <Link href="/orders" className="hover:text-accent">Pesanan Saya</Link>
+                <>
+                  <Link href="/orders" className="hover:text-accent">Pesanan</Link>
+                  <Link href="/tickets" className="hover:text-accent">Tiket</Link>
+                </>
               )}
             </nav>
 
