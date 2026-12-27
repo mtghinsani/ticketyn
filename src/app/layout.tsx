@@ -56,7 +56,10 @@ export default async function RootLayout({
                   </form>
                 </div>
               ) : (
-                <Link href="/login" className="btn btn-primary text-xs uppercase tracking-widest px-6 py-2">Masuk</Link>
+                <div className="flex items-center space-x-3">
+                  <Link href="/login" className="text-xs uppercase tracking-widest font-semibold px-4 py-2 border border-black hover:bg-black hover:text-white transition-colors">Masuk</Link>
+                  <Link href="/register" className="btn btn-primary text-xs uppercase tracking-widest px-4 py-2">Daftar</Link>
+                </div>
               )}
             </div>
           </div>
