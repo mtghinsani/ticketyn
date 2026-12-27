@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { getSessionUser } from "@/lib/auth";
 import { ArrowLeft, Calendar, MapPin, Ticket } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,6 +10,7 @@ export default async function ConcertDetail({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const user = await getSessionUser();
   const concert = await prisma.concert.findUnique({
     where: { concert_id: id },
     include: { ticketCategories: true },
@@ -26,6 +28,7 @@ export default async function ConcertDetail({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-7 space-y-8">
+          {/* ... (isi sama) ... */}
           <div className="aspect-video bg-muted border border-border">
             <img 
               src={concert.poster_url || ""} 
@@ -33,7 +36,6 @@ export default async function ConcertDetail({
               className="w-full h-full object-cover"
             />
           </div>
-          
           <div className="space-y-4">
             <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-tighter">{concert.nama_konser}</h1>
             <div className="flex flex-wrap gap-6 py-4 border-y border-border">
@@ -48,7 +50,6 @@ export default async function ConcertDetail({
                 <span className="text-sm font-bold uppercase tracking-tight">{concert.lokasi}</span>
               </div>
             </div>
-            
             <div className="prose prose-sm max-w-none pt-4">
               <p className="text-muted-foreground leading-relaxed">{concert.deskripsi}</p>
             </div>
@@ -73,10 +74,10 @@ export default async function ConcertDetail({
                   </div>
                   
                   <Link 
-                    href={`/checkout?category_id=${cat.category_id}`}
+                    href={user ? `/checkout?category_id=${cat.category_id}` : "/login"}
                     className={`btn w-full uppercase tracking-widest text-xs font-bold h-12 ${cat.kuota > 0 ? 'btn-primary' : 'bg-muted text-muted-foreground border-border cursor-not-allowed'}`}
                   >
-                    {cat.kuota > 0 ? 'Pilih Tiket' : 'Habis Terjual'}
+                    {cat.kuota > 0 ? (user ? 'Pilih Tiket' : 'Masuk untuk Memesan') : 'Habis Terjual'}
                   </Link>
                 </div>
               ))}
