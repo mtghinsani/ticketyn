@@ -1,4 +1,4 @@
-import { getDb } from "@/lib/db";
+import { prisma } from "@/lib/db";
 import { ArrowLeft, Calendar, MapPin, Ticket } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,12 +9,14 @@ export default async function ConcertDetail({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const db = getDb();
-  const concert = db.CONCERTS.find(c => c.concert_id === id);
+  const concert = await prisma.concert.findUnique({
+    where: { concert_id: id },
+    include: { ticketCategories: true },
+  });
   
   if (!concert) notFound();
   
-  const categories = db.TICKET_CATEGORIES.filter(cat => cat.concert_id === id);
+  const categories = concert.ticketCategories;
 
   return (
     <div className="container mx-auto px-4 py-10">
@@ -26,7 +28,7 @@ export default async function ConcertDetail({
         <div className="lg:col-span-7 space-y-8">
           <div className="aspect-video bg-muted border border-border">
             <img 
-              src={concert.image_url} 
+              src={concert.poster_url || ""} 
               alt={concert.nama_konser}
               className="w-full h-full object-cover"
             />
